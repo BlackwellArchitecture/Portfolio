@@ -275,6 +275,41 @@ body {
   font-family: var(--font-mono);
 }
 
+/* Tech Stack Badges */
+.tech-stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.2;
+  transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+}
+
+.tech-badge:hover {
+  border-color: var(--tech-accent, var(--accent-color));
+  transform: translateY(-1px);
+}
+
+.tech-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--tech-accent, var(--accent-color));
+}
+
 /* Compact Horizontal Project Cards */
 .projects-container {
   display: flex;

@@ -275,39 +275,89 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Tech Stack Badges */
+/* Tech Stack Borderless Ticker / Marquee */
+.tech-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.tech-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: tech-ticker 24s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes tech-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 .tech-stack-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 1.75rem;
+  padding-right: 1.75rem;
 }
 
 .tech-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.35rem 0.65rem;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
+  padding: 0.25rem 0;
+  background: transparent;
+  border: none;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-primary);
   line-height: 1.2;
-  transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.2s ease, transform 0.15s ease;
 }
 
 .tech-badge:hover {
-  border-color: var(--tech-accent, var(--accent-color));
+  color: var(--tech-accent, var(--accent-color));
   transform: translateY(-1px);
 }
 
 .tech-icon {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
   color: var(--tech-accent, var(--accent-color));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .tech-marquee-track {
+    animation: none;
+    width: auto;
+  }
+  .tech-stack-list {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+  .tech-stack-list[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 /* Compact Horizontal Project Cards */

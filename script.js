@@ -132,6 +132,20 @@ document.querySelectorAll(".stars-row").forEach((el) => {
 });
 
 // Dynamic experience calculations
+function formatMonthlyExperience(now, startYear, startMonth, startLabel) {
+  const totalMonths = (now.getFullYear() - startYear) * 12 + (now.getMonth() - startMonth);
+  if (totalMonths <= 0) {
+    return `(Started ${startLabel}, < 1 month of experience)`;
+  } else if (totalMonths < 12) {
+    return `(Started ${startLabel}, ${totalMonths} month${totalMonths > 1 ? "s" : ""} of experience)`;
+  } else {
+    const yrs = Math.floor(totalMonths / 12);
+    const rem = totalMonths % 12;
+    const remStr = rem > 0 ? `, ${rem} mo` : "";
+    return `(Started ${startLabel}, ${yrs} yr${yrs > 1 ? "s" : ""}${remStr} of experience)`;
+  }
+}
+
 function initExperienceStats() {
   const now = new Date();
 
@@ -143,22 +157,15 @@ function initExperienceStats() {
   }
 
   // Website Development: Started August 2026 (Month 7 in 0-indexed JS Date)
-  const startYear = 2026;
-  const startMonth = 7;
-  const totalMonths = (now.getFullYear() - startYear) * 12 + (now.getMonth() - startMonth);
   const webDevElement = document.getElementById("web-dev-meta");
-
   if (webDevElement) {
-    if (totalMonths <= 0) {
-      webDevElement.textContent = "(Started August 2026, < 1 month of experience)";
-    } else if (totalMonths < 12) {
-      webDevElement.textContent = `(Started August 2026, ${totalMonths} month${totalMonths > 1 ? "s" : ""} of experience)`;
-    } else {
-      const yrs = Math.floor(totalMonths / 12);
-      const rem = totalMonths % 12;
-      const remStr = rem > 0 ? `, ${rem} mo` : "";
-      webDevElement.textContent = `(Started August 2026, ${yrs} yr${yrs > 1 ? "s" : ""}${remStr} of experience)`;
-    }
+    webDevElement.textContent = formatMonthlyExperience(now, 2026, 7, "August 2026");
+  }
+
+  // Software Development: Started November 2026 (Month 10 in 0-indexed JS Date)
+  const softwareDevElement = document.getElementById("software-dev-meta");
+  if (softwareDevElement) {
+    softwareDevElement.textContent = formatMonthlyExperience(now, 2026, 10, "November 2026");
   }
 }
 
